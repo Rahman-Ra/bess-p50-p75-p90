@@ -4436,23 +4436,43 @@ def main():
     # dispatch, and the optimiser's settings panel is rendered immediately below
     # it so the choice and its consequences are always visible together.
     st.sidebar.header("⚡ BESS dispatch engine")
-    dispatch_engine = st.sidebar.radio(
-        "Dispatch engine",
-        ["Rule-based (deterministic)", "MILP rolling-horizon optimiser"],
-        index=0,
-        help=(
-            "**Rule-based (deterministic)** — the original greedy engine. "
-            "Charges from surplus generation, exports the rest, and discharges "
-            "into the peak-hour contract shortfall. Fully deterministic and "
-            "instant.\n\n"
-            "**MILP rolling-horizon optimiser** — solves a mixed-integer / LP "
+    engine_options = ["Rule-based (deterministic)"]
+    engine_help = (
+        "**Rule-based (deterministic)** — the original greedy engine. "
+        "Charges from surplus generation, exports the rest, and discharges "
+        "into the peak-hour contract shortfall. Fully deterministic and "
+        "instant."
+    )
+    if PULP_AVAILABLE:
+        engine_options.append("MILP rolling-horizon optimiser")
+        engine_help += (
+            "\n\n**MILP rolling-horizon optimiser** — solves a mixed-integer / LP "
             "dispatch problem over a rolling look-ahead horizon (default 24 h), "
             "commits only the first step, then re-solves with the realised state "
             "of charge. Supports grid charging, time-of-use tariffs, cycle "
             "budgets, terminal SoC targets and self-discharge."
-        ),
+        )
+    else:
+        # The browser build uses Stlite, where PuLP/CBC cannot run. Keep the
+        # MILP option out of the UI instead of offering a control that only
+        # produces an installation error during a demonstration.
+        engine_help += (
+            "\n\n**MILP unavailable in this browser build** — PuLP/CBC are "
+            "native solvers and cannot run in the browser. Use the desktop "
+            "Streamlit app after `pip install pulp` for MILP."
+        )
+    dispatch_engine = st.sidebar.radio(
+        "Dispatch engine",
+        engine_options,
+        index=0,
+        help=engine_help,
     )
     use_optimizer = dispatch_engine.startswith("MILP")
+    if not PULP_AVAILABLE:
+        st.sidebar.caption(
+            "This browser build uses the rule-based engine (the engine behind "
+            "the published results). MILP is available in the desktop app."
+        )
 
     optimizer_params = None
     if use_optimizer:
