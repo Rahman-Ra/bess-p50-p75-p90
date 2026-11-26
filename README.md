@@ -20,6 +20,15 @@ published results) and keeps the result tables on screen; the Excel download is
 disabled in the browser build. The full Streamlit deployment adds the MILP
 engine and Excel download.
 
+## Presentation deck (8 slides, with speaker notes)
+
+**https://rahman-ra.github.io/bess-p50-p75-p90/BESS_Presentation_Sir.pptx**
+
+`BESS_Presentation_Sir.pptx` is a ready-to-present deck: what the tool does,
+four steps to use it, what P50/P75/P90 mean, real UI screenshots, the annual
+results chart and the fixes. Each slide has short speaker notes you can read
+while presenting.
+
 ## What was requested
 
 1. Take the **P50 wind forecast** and **P50 solar forecast** and feed them into
