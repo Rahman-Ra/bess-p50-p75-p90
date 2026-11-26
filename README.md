@@ -24,6 +24,9 @@ engine and Excel download.
 
 **https://rahman-ra.github.io/bess-p50-p75-p90/BESS_Presentation_Sir.pptx**
 
+PDF version (8 pages, easy to share or print):
+**https://rahman-ra.github.io/bess-p50-p75-p90/BESS_Presentation_Sir.pdf**
+
 `BESS_Presentation_Sir.pptx` is a ready-to-present deck: what the tool does,
 four steps to use it, what P50/P75/P90 mean, real UI screenshots, the annual
 results chart and the fixes. Each slide has short speaker notes you can read
