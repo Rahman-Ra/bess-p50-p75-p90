@@ -4477,7 +4477,7 @@ def main():
     optimizer_params = None
     if use_optimizer:
         optimizer_params = _optimizer_sidebar()
-    else:
+    elif PULP_AVAILABLE:
         st.sidebar.caption(
             "Optimiser settings appear here when the MILP engine is selected."
         )
@@ -4706,7 +4706,7 @@ def main():
             "\nUpload the BESSTOOL_INPUT file to run the simulation.... ",
             unsafe_allow_html=True,
         )
-        if not use_optimizer:
+        if not use_optimizer and PULP_AVAILABLE:
             st.caption(
                 "Tip: switch **Dispatch engine** in the sidebar (top) to "
                 "*MILP rolling-horizon optimiser* to dispatch with the solver "
